@@ -140,8 +140,12 @@
       font: 600 0.8125rem/1 system-ui, sans-serif; color: #fff; background: rgb(12 20 17 / .7); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 0 0 1px rgb(255 255 255 / .14); }
     .spectrum-caption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.25rem; color: var(--muted); font-size: 0.9375rem; }
     .legend { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .legend button { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3125rem 0.75rem 0.3125rem 0.375rem; border: 1px solid var(--border); border-radius: 999px;
-      color: var(--text); font: 500 0.875rem system-ui, sans-serif; background: var(--surface); cursor: zoom-in; transition: border-color .2s, transform .2s var(--ease); }
+    .legend button, .legend select { padding: 0.3125rem 0.75rem 0.3125rem 0.375rem; border: 1px solid var(--border); border-radius: 999px;
+      color: var(--text); font: 500 0.875rem system-ui, sans-serif; background: var(--surface); }
+    .legend label { display: none; }
+    .js .legend label { display: inline-flex; align-items: center; gap: 0.5rem; }
+    .legend select { padding-inline: 0.625rem; color-scheme: light dark; cursor: pointer; }
+    .legend button { display: inline-flex; align-items: center; gap: 0.5rem; cursor: zoom-in; transition: border-color .2s, transform .2s var(--ease); }
     .legend button:hover { border-color: var(--accent); transform: translateY(-1px); }
     .swatch { width: 1.25rem; height: 1.25rem; border-radius: 50%; flex: none; background: linear-gradient(135deg, var(--l) 0 50%, var(--d) 50% 100%); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .12); }
 
@@ -152,7 +156,7 @@
     .card .icon { width: 2.25rem; height: 2.25rem; padding: 0.5rem; border-radius: 0.625rem; background: var(--accent-soft); color: var(--accent); }
     .card h4 { margin: 1rem 0 0.375rem; font-size: 1.0625rem; letter-spacing: -0.01em; }
     .card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
     .gallery .shot { --cap: 24rem; }
 
     /* Security */
@@ -173,12 +177,12 @@
     /* Full-size viewer */
     /* The dialog only fades: a transform on it would make it the containing block of the
        fixed close button, which would then sit on the image and jump once the zoom ends. */
-    dialog.zoom { padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; opacity: 0;
+    dialog.zoom { position: fixed; inset: 0; flex-direction: column; padding: 0; border: 0; background: transparent; max-width: 96vw; max-height: 94vh; overflow: visible; opacity: 0;
       transition: opacity .3s, overlay .3s allow-discrete, display .3s allow-discrete; }
-    dialog.zoom[open] { opacity: 1; }
+    dialog.zoom[open] { display: flex; opacity: 1; }
     @starting-style { dialog.zoom[open] { opacity: 0; } }
     dialog.zoom::backdrop { background: rgb(6 12 10 / .8); backdrop-filter: blur(6px); }
-    dialog.zoom img { display: block; max-width: 96vw; max-height: 88vh; width: auto; height: auto; margin: 0 auto; border-radius: 0.75rem; box-shadow: 0 30px 80px rgb(0 0 0 / .5);
+    dialog.zoom img { display: block; max-width: 96vw; max-height: 88vh; min-height: 0; width: auto; height: auto; margin: 0 auto; border-radius: 0.75rem; box-shadow: 0 30px 80px rgb(0 0 0 / .5);
       transition: scale .35s var(--ease); }
     @starting-style { dialog.zoom[open] img { scale: .96; } }
     .zoom-caption { margin: 0.75rem 0 0; text-align: center; color: #e6f0ec; font-size: 0.9375rem; }
@@ -210,6 +214,10 @@
       .spectrum-badge { top: 0.5rem; right: 0.5rem; padding: 0.3125rem 0.625rem; font-size: 0.6875rem; }
       .bar { gap: 0.75rem; }
       .shot { --cap: 26rem; }
+    }
+    @media (max-width: 400px) {
+      .bar { padding-inline: 0.75rem; }
+      .brand { white-space: normal; line-height: 1.15; }
     }
   </style>
 </head>
@@ -591,6 +599,13 @@
         <figcaption class="spectrum-caption">
           <span>The same board in every look.<span class="hover-only"> Point at a strip for its name, select it to see it whole.</span></span>
           <span class="legend" role="group" aria-label="Open a theme at full size">
+            <label>Preview scheme
+              <select>
+                <option value="">System</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+              </select>
+            </label>
             <button type="button" data-theme="original"><span class="swatch" style="--l:#246750;--d:#5cc79f"></span>Original</button>
             <button type="button" data-theme="minimal"><span class="swatch" style="--l:#353535;--d:#d4d4d4"></span>Minimal</button>
             <button type="button" data-theme="material"><span class="swatch" style="--l:#475d92;--d:#aec6ff"></span>Material</button>
@@ -705,7 +720,7 @@
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const dark = matchMedia('(prefers-color-scheme: dark)').matches
+  const dark = matchMedia('(prefers-color-scheme: dark)')
 
   // Header gains a line once the page moves under it.
   const header = document.querySelector('header.top')
@@ -713,12 +728,16 @@
   addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
   // Full-size viewer for screenshots and themes.
-  const zoom = document.querySelector('dialog.zoom'), zoomed = zoom.querySelector('img'), caption = zoom.querySelector('.zoom-caption')
+  const zoom = document.querySelector('dialog.zoom'), caption = zoom.querySelector('.zoom-caption')
   function openZoom(src, text) {
-    zoomed.src = src; zoomed.alt = text; caption.textContent = text
+    // Reusing the image can leave the previous screenshot under the new caption while it loads.
+    const image = new Image()
+    image.src = src; image.alt = text
+    zoom.querySelector('img').replaceWith(image)
+    caption.textContent = text
     zoom.showModal()
   }
-  zoom.addEventListener('click', (event) => { if (event.target === zoom || event.target === zoomed) zoom.close() })
+  zoom.addEventListener('click', (event) => { if (event.target === zoom || event.target.matches('img')) zoom.close() })
   // Without JavaScript a screenshot link opens the image itself.
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a.shot')
@@ -765,11 +784,12 @@
   strips.forEach((strip, index) => {
     strip.addEventListener('pointerenter', () => names.forEach((name, other) => name.classList.toggle('on', other === index)))
     strip.addEventListener('click', () => openTheme(strip.dataset.theme, strip.dataset.scheme))
-    // Warm the full image before the click lands.
-    strip.addEventListener('pointerenter', () => { new Image().src = themeSrc(strip.dataset.theme, strip.dataset.scheme) }, { once: true })
   })
   spectrum.addEventListener('pointerleave', () => names.forEach((name) => name.classList.remove('on')))
-  document.querySelectorAll('.legend button').forEach((button) => button.addEventListener('click', () => openTheme(button.dataset.theme, dark ? 'dark' : 'light')))
+  const previewScheme = document.querySelector('.legend select')
+  document.querySelectorAll('.legend button').forEach((button) => button.addEventListener('click', () => {
+    openTheme(button.dataset.theme, previewScheme.value || (dark.matches ? 'dark' : 'light'))
+  }))
 
   // Sections fade up as they arrive; numbers count up once.
   const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
