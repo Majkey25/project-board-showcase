@@ -98,6 +98,28 @@ show a synthetic demo board with invented people and repositories.*
 - English and Czech. Hints explain every control and can be switched off.
 - Works on phones and installs as an app from the browser.
 
+## Reading a card during a release
+
+Suppose production is on 1.3 and the team wants to ship 1.4. Move the card into testing when the work is ready to verify. Change the test version once the test environment actually runs 1.4.
+
+```mermaid
+flowchart TD
+    Card["One project card"] --> Phase["Workflow column"]
+    Phase --> Testing["Testing"]
+    Card --> Versions["Version fields"]
+    Versions --> Goal["Target 1.4"]
+    Versions --> Test["Test 1.4"]
+    Versions --> Live["Production 1.3"]
+```
+
+| Event | Change on the card |
+| --- | --- |
+| QA finds a regression | Move back to development and record the next step |
+| A corrected build reaches test | Update the test version |
+| The release reaches users | Update production after verifying what shipped |
+
+The values above are an example. This repository contains the [public showcase](index.html). Changes to the example have no effect on a private board.
+
 ## Screenshots
 
 | | |
