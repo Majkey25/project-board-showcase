@@ -1,19 +1,19 @@
 # Project board
 
-**A private project board that keeps the phase a project is in separate from the
-versions that are deployed.** Each project is one card that moves through your
-own workflow columns, while its target, test and production versions stay
-visible on their own, so a project can be in testing with 1.4 while 1.3 runs in
-production.
+[**Source code**](https://github.com/Majkey25/ProjectBoard) · [**Live app**](https://project-board.majkeylab.workers.dev) · [**Interactive tour**](https://majkey25.github.io/project-board-showcase/)
+
+Project Board is an open-source release tracker for private boards. Each card
+shows the target, test and production versions alongside the workflow stage.
+A team can test 1.4 while 1.3 runs in production.
 
 <!-- Status -->
 [![Live check](https://github.com/Majkey25/project-board-showcase/actions/workflows/live-check.yml/badge.svg)](https://github.com/Majkey25/project-board-showcase/actions/workflows/live-check.yml)
 [![Live app](https://img.shields.io/website?url=https%3A%2F%2Fproject-board.majkeylab.workers.dev%2F&label=live%20app&up_message=online&down_message=offline)](https://project-board.majkeylab.workers.dev)
 [![Project page](https://img.shields.io/website?url=https%3A%2F%2Fmajkey25.github.io%2Fproject-board-showcase%2F&label=project%20page&up_message=online&down_message=offline)](https://majkey25.github.io/project-board-showcase/)
-[![Licence: proprietary](https://img.shields.io/badge/licence-proprietary-lightgrey.svg)](LICENSE)
+[![App license: MIT](https://img.shields.io/badge/app_license-MIT-246750.svg)](https://github.com/Majkey25/ProjectBoard/blob/main/LICENSE)
 
 <!-- Stack -->
-[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)](https://react.dev)
+[![Solid 2](https://img.shields.io/badge/Solid-2-2C4F7C?logo=solid&logoColor=white)](https://www.solidjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev)
 [![Node](https://img.shields.io/badge/node-%E2%89%A5%2024.14-5FA04E?logo=nodedotjs&logoColor=white)](https://nodejs.org)
@@ -35,11 +35,8 @@ production.
 [![Agent API](https://img.shields.io/badge/agent%20API-OpenAPI%203.1-6BA539?logo=openapiinitiative&logoColor=white)](#what-it-does)
 [![Encryption](https://img.shields.io/badge/content-AES--256--GCM-2E7D32)](#security-and-privacy)
 
-- **Live app:** https://project-board.majkeylab.workers.dev (sign in with GitHub)
-- **Project page:** https://majkey25.github.io/project-board-showcase/
-
-This repository is a showcase: documentation and screenshots only. The source
-code is private.
+This repository contains the project page and screenshots. To try the app
+without signing in, [run the local demo](https://github.com/Majkey25/ProjectBoard#preview-with-synthetic-data).
 
 ![One board in fourteen looks: seven themes, each in light and dark, sliced into strips](assets/themes-spectrum.webp)
 
@@ -147,7 +144,7 @@ The values above are an example. This repository contains the [public showcase](
 
 ## How it is built
 
-- **Frontend:** React 19, TypeScript (strict) and Vite, following Material
+- **Frontend:** Solid 2, TypeScript (strict) and Vite, following Material
   Design 3 tokens, with a service worker for installation.
 - **Backend:** a Cloudflare Worker with a JSON API and Cloudflare D1 (SQLite).
 - **Sign-in:** a GitHub App (OAuth with PKCE); optional personal tokens for
@@ -155,12 +152,11 @@ The values above are an example. This repository contains the [public showcase](
 
 ## Quality checks
 
-Every change to the private source passes these checks in CI before it can be
-merged:
+The [application workflow](https://github.com/Majkey25/ProjectBoard/actions/workflows/ci.yml) runs these checks.
 
 | Check | Tool |
 | --- | --- |
-| No secrets anywhere in the history | gitleaks |
+| Scan commit history for secrets | gitleaks |
 | Lint | ESLint with typescript-eslint |
 | Types | strict TypeScript, web app and Worker |
 | Backend tests | Vitest in workerd with D1 and a mock GitHub |
@@ -209,10 +205,9 @@ A working pilot. The live app is open for sign-in with GitHub; boards are
 private to their members. It is provided as is, under the terms of use shown
 in the app.
 
-## Licence
+## License
 
-Proprietary. All rights reserved. See [LICENSE](LICENSE). The source code is
-not published.
+The [MIT license](https://github.com/Majkey25/ProjectBoard/blob/main/LICENSE) covers the application. This site and its screenshots have [separate terms](LICENSE).
 
 ---
 

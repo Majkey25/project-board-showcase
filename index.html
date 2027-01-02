@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Project board: projects by phase, versions by environment</title>
-  <meta name="description" content="A private project board that keeps the phase a project is in separate from the versions that are deployed. Status updates, GitHub pull requests, automations, notifications, Project Guard, seven themes and a scoped API for AI agents.">
+  <meta name="description" content="Open-source release tracking for private boards. See what is in testing and what is live, side by side. Built with Solid 2 and Cloudflare D1. MIT license.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <meta name="theme-color" content="#f7f8f5" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0f1714" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Project board">
   <meta property="og:title" content="Project board">
-  <meta property="og:description" content="One board, fourteen looks. Projects by phase, versions by environment, with GitHub, automations, Project Guard and a scoped API for AI agents.">
+  <meta property="og:description" content="Open-source release tracking for private boards. See what is in testing and what is live, side by side. Built with Solid 2 and Cloudflare D1. MIT license.">
   <meta property="og:url" content="https://majkey25.github.io/project-board-showcase/">
   <meta property="og:image" content="https://majkey25.github.io/project-board-showcase/assets/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -267,7 +267,7 @@
       <a href="#security">Security</a>
     </nav>
     <a class="status" href="https://github.com/Majkey25/project-board-showcase/actions/workflows/live-check.yml" title="View the latest daily check result">checks</a>
-    <a class="button" href="https://github.com/Majkey25/project-board-showcase">GitHub <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
+    <a class="button" href="https://github.com/Majkey25/ProjectBoard" aria-label="Source code on GitHub">Source <svg class="icon" aria-hidden="true"><use href="#i-external-link"/></svg></a>
   </div>
 </header>
 
@@ -277,7 +277,7 @@
       <div class="intro">
         <span class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-kanban"/></svg>Project board</span>
         <h1>Projects by phase. <span>Versions by environment.</span></h1>
-        <p class="lead">A private board where each project is one card moving through your own workflow, while its target, test and production versions stay in view. Connected to GitHub, with status updates, automations, custom notifications, a GitHub audit and a scoped API for AI agents.</p>
+        <p class="lead">Your team is testing 1.4 while 1.3 is live. Keep both versions on one card as it moves through your workflow. Project Board is open source under MIT. Your boards stay private.</p>
         <div class="cta">
           <a class="button primary" href="https://project-board.majkeylab.workers.dev">Open the live app <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
           <a class="button" href="#features">Explore the features</a>
@@ -670,14 +670,14 @@
           <span class="eyebrow reveal"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg>Security</span>
           <h2 class="reveal">Built carefully</h2>
           <ul class="points reveal">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>React 19, strict TypeScript and Material Design 3 on the front; a Cloudflare Worker with D1 behind it.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><span>The app uses Solid 2, TypeScript and Material Design 3. A Cloudflare Worker serves the API and stores board data in D1.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg><span>Board content encrypted at rest with AES-256-GCM, keys kept outside the database.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-key-round"/></svg><span>GitHub tokens encrypted and never returned to the browser; every GitHub read uses the visitor’s own access.</span></li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg><span>Strict Content Security Policy, HSTS, same-origin checks, rate limits and database-level write guards.</span></li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg><span>Every change passes secret scanning, lint, type checks, backend and browser tests, backup checks and a dependency audit.</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-list-checks"/></svg><span>The public build checks include secret scanning, lint, type checks, backend and browser tests, backup checks and a dependency audit.</span></li>
           </ul>
           <div class="badges reveal">
-            <span>React 19</span><span>TypeScript</span><span>Vite 8</span><span>Cloudflare Workers + D1</span>
+            <span>Solid 2</span><span>TypeScript</span><span>Vite 8</span><span>Cloudflare Workers + D1</span>
             <span>Vitest</span><span>Playwright</span><span>Material 3</span>
           </div>
         </div>
@@ -687,11 +687,11 @@
     <div class="closing reveal">
       <div>
         <h2>See it running</h2>
-        <p>Sign in with GitHub and create your own board. The source code is private; this page and its screenshots are public.</p>
+        <p>Sign in with GitHub to use the hosted app, or run the demo locally with sample data.</p>
       </div>
       <div class="cta" style="margin:0">
         <a class="button" href="https://project-board.majkeylab.workers.dev">Open the live app <svg class="icon icon-arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
-        <a class="button ghost" href="https://github.com/Majkey25/project-board-showcase">GitHub</a>
+        <a class="button ghost" href="https://github.com/Majkey25/ProjectBoard">View source on GitHub</a>
       </div>
     </div>
   </div>
@@ -699,7 +699,7 @@
 
 <footer>
   <div class="wrap">
-    <p>Project board is proprietary; the source code is private. This page and its screenshots are © 2026 Matěj Teplý, all rights reserved. See the <a href="https://github.com/Majkey25/project-board-showcase/blob/main/LICENSE">licence</a> and <a href="third-party-notices.txt">icon licences</a>.</p>
+    <p>Project Board is available under the <a href="https://github.com/Majkey25/ProjectBoard/blob/main/LICENSE">MIT license</a>. This page and its screenshots are © 2026–2027 Matěj Teplý. See the <a href="https://github.com/Majkey25/project-board-showcase/blob/main/LICENSE">showcase terms</a> and <a href="third-party-notices.txt">icon licenses</a>.</p>
     <p><a href="#privacy">Website privacy</a> · <a href="https://project-board.majkeylab.workers.dev/privacy">App privacy and terms</a> · <a href="https://project-board.majkeylab.workers.dev/privacy#rights">Data requests and account closure</a></p>
     <section id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Website privacy</h2>
